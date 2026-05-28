@@ -1,0 +1,42 @@
+# Dados brutos (baixar manualmente do portal da PMSP - ver README)
+# Esses NAO entram no repo nem no LFS por ultrapassarem cota gratuita
+iptu/*.csv
+itbi/*.xlsx
+
+# Artefatos REGENERAVEIS (excluidos para nao gastar cota LFS)
+# O .duckdb pode ser reconstruido em ~1 min via join_duckdb.py a partir dos parquets
+*.duckdb
+*.duckdb.wal
+
+# Logs de execucao
+log_*.txt
+
+# JSONs de inspecao (regeneraveis via inspect_*_headers.py)
+iptu_headers.json
+itbi_headers.json
+validation_report.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Estado local do Claude Code (nao versionar)
+.claude/
+
+# Os parquets (iptu_2025, itbi_consolidated, base_unificada) sao versionados via Git LFS
+# NAO adicione *.parquet aqui
