@@ -12,8 +12,8 @@ Padronizacoes:
   - CEP: 8 digitos zero-padded
   - Adiciona metadata source_sheet e source_file para rastreabilidade
 
-Entrada: itbi/*.xlsx (5 arquivos, ~156 MB)
-Saida: itbi_consolidated.parquet (~55 MB, 836k linhas)
+Entrada: dados_brutos/itbi/*.xlsx (5 arquivos, ~156 MB)
+Saida: resultados/itbi_consolidated.parquet (~55 MB, 836k linhas)
 Tempo: ~3 min
 
 OBS: linhas estruturalmente invalidas (header capturado como dado e
@@ -26,8 +26,8 @@ import re
 import numpy as np
 
 def consolidate_data():
-    input_dir = 'itbi'
-    output_file = 'itbi_consolidated.parquet'
+    input_dir = 'dados_brutos/itbi'
+    output_file = 'resultados/itbi_consolidated.parquet'
     
     # Target columns as requested
     final_columns = [

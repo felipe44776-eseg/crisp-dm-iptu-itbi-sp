@@ -6,9 +6,9 @@ import pandas as pd
 import json
 from pathlib import Path
 
-INPUT = 'iptu/IPTU_2025.csv'
+INPUT = 'dados_brutos/iptu/IPTU_2025.csv'
 SAMPLE_ROWS = 5000
-REPORT_MD = '01_iptu_headers_report.md'
+REPORT_MD = '01_iptu_headers_report.md'  # docs ficam no root
 
 def main():
     print(f"Lendo {SAMPLE_ROWS} linhas de {INPUT}...")
@@ -77,8 +77,8 @@ def main():
         'total_colunas': len(df.columns),
         'colunas': rows,
     }
-    Path('iptu_headers.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
-    print("JSON salvo em iptu_headers.json")
+    Path('resultados/iptu_headers.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
+    print("JSON salvo em resultados/iptu_headers.json")
 
 if __name__ == '__main__':
     main()

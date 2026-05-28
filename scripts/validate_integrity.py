@@ -1,18 +1,18 @@
 """
 Validacao de integridade coluna-a-coluna para IPTU e ITBI.
 Detecta incongruencias de tipo (ex: string em coluna de ano), isola em
-incongruencias/{base}_{coluna}.parquet e gera relatorio markdown + JSON.
+resultados/incongruencias/{base}_{coluna}.parquet e gera relatorio markdown + JSON.
 """
 import pandas as pd
 import json
 import os
 from pathlib import Path
 
-IPTU_PATH = 'iptu_2025.parquet'
-ITBI_PATH = 'itbi_consolidated.parquet'
-INCONG_DIR = Path('incongruencias')
-REPORT_MD = '03_integridade_tipos.md'
-REPORT_JSON = 'validation_report.json'
+IPTU_PATH = 'resultados/iptu_2025.parquet'
+ITBI_PATH = 'resultados/itbi_consolidated.parquet'
+INCONG_DIR = Path('resultados/incongruencias')
+REPORT_MD = '03_integridade_tipos.md'  # doc fica no root
+REPORT_JSON = 'resultados/validation_report.json'
 
 # Especificacao de tipos esperados por base
 # format: {coluna: tipo_esperado}
@@ -117,7 +117,7 @@ def validate_base(df, expected, base_name):
     """Roda validacao em uma base. Retorna lista de dicts com resultado por coluna."""
     print(f"\n=== Validando {base_name} ({len(df):,} linhas) ===")
     results = []
-    INCONG_DIR.mkdir(exist_ok=True)
+    INCONG_DIR.mkdir(parents=True, exist_ok=True)
 
     for col, expected_type in expected.items():
         if col not in df.columns:
@@ -207,7 +207,7 @@ def main():
     # Relatorio markdown
     with open(REPORT_MD, 'w', encoding='utf-8') as f:
         f.write("# Relatorio de Integridade de Tipos\n\n")
-        f.write("Validacao coluna-a-coluna apos consolidacao. Linhas com tipo invalido sao isoladas em `incongruencias/{base}_{coluna}.parquet`.\n\n")
+        f.write("Validacao coluna-a-coluna apos consolidacao. Linhas com tipo invalido sao isoladas em `resultados/incongruencias/{base}_{coluna}.parquet`.\n\n")
         f.write("## Metodologia\n\n")
         f.write("- **Numericas** (int/float): tentativa de `pd.to_numeric` apos limpeza (`,` -> `.`, remocao de `R$`). Falha = invalido.\n")
         f.write("- **Datas**: tentativa de `pd.to_datetime(dayfirst=True)`. Falha = invalido.\n")

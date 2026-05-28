@@ -1,16 +1,16 @@
 """
-Remove linhas estruturalmente invalidas do itbi_consolidated.parquet:
+Remove linhas estruturalmente invalidas do resultados/itbi_consolidated.parquet:
   Tipo A: header capturado como dado (valor da coluna SQL literalmente == 'N° do Cadastro (SQL)')
   Tipo B: deslocamento de colunas (Valor de Transacao nao-numerico)
-Arquiva em incongruencias/itbi_linhas_removidas.parquet com motivo.
-Sobrescreve itbi_consolidated.parquet limpo.
+Arquiva em resultados/incongruencias/itbi_linhas_removidas.parquet com motivo.
+Sobrescreve resultados/itbi_consolidated.parquet limpo.
 """
 import pandas as pd
 from pathlib import Path
 
-INPUT = 'itbi_consolidated.parquet'
-OUTPUT = 'itbi_consolidated.parquet'
-ARCHIVE = Path('incongruencias') / 'itbi_linhas_removidas.parquet'
+INPUT = 'resultados/itbi_consolidated.parquet'
+OUTPUT = 'resultados/itbi_consolidated.parquet'
+ARCHIVE = Path('resultados/incongruencias') / 'itbi_linhas_removidas.parquet'
 
 SQL_COL = 'N° do Cadastro (SQL)'
 VAL_COL = 'Valor de Transação (declarado pelo contribuinte)'
@@ -41,7 +41,7 @@ def main():
     removed.loc[mask_header, '_motivo_remocao'] = 'header_capturado_como_dado'
     removed.loc[mask_shift, '_motivo_remocao'] = 'deslocamento_de_coluna_origem'
 
-    ARCHIVE.parent.mkdir(exist_ok=True)
+    ARCHIVE.parent.mkdir(parents=True, exist_ok=True)
     removed.to_parquet(ARCHIVE, index=False)
     print(f"\n{len(removed)} linhas arquivadas em {ARCHIVE}")
     print("Origem das remocoes:")

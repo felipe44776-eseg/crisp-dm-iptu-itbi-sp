@@ -9,7 +9,7 @@ Resultado esperado nesta base: sep=';' + encoding='latin1' (padrao PMSP).
 """
 import pandas as pd
 
-file_path = 'iptu/IPTU_2025.csv'
+file_path = 'dados_brutos/iptu/IPTU_2025.csv'
 
 try:
     # Try reading with default settings first, reading only a few rows

@@ -1,6 +1,6 @@
 """
 Corrige mojibake (latin1 mal-decodificado como utf-8) em colunas de texto
-do IPTU 2025. Sobrescreve iptu_2025.parquet com encoding corrigido.
+do IPTU 2025. Sobrescreve resultados/iptu_2025.parquet com encoding corrigido.
 
 Problema: o CSV original esta em latin1. Quando exportado para Parquet,
 sequencias multi-byte UTF-8 (ex: 'ã' = 0xC3 0xA3) ficam codificadas como
@@ -12,7 +12,7 @@ tempo de O(N) para O(unique).
 Colunas tratadas: TIPO DE USO DO IMOVEL, TIPO DE PADRAO DA CONSTRUCAO,
 NOME DE LOGRADOURO DO IMOVEL, BAIRRO DO IMOVEL, LOGRADOURO.
 
-Entrada/Saida: iptu_2025.parquet (sobrescrito)
+Entrada/Saida: resultados/iptu_2025.parquet (sobrescrito)
 Tempo: ~3 min
 """
 import pandas as pd
@@ -29,7 +29,7 @@ def fix_text(text):
         return text
 
 def fix_encoding():
-    parquet_file = 'iptu_2025.parquet'
+    parquet_file = 'resultados/iptu_2025.parquet'
     print(f"Loading {parquet_file}...")
     df = pd.read_parquet(parquet_file)
     

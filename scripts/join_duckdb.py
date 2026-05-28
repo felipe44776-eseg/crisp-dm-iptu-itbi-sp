@@ -1,14 +1,14 @@
 """
 FULL OUTER JOIN entre IPTU 2025 e ITBI consolidado via DuckDB.
-Gera base_unificada.parquet e iptu_itbi.duckdb persistente.
+Gera resultados/base_unificada.parquet e resultados/iptu_itbi.duckdb persistente.
 """
 import duckdb
 import os
 
-IPTU = 'iptu_2025.parquet'
-ITBI = 'itbi_consolidated.parquet'
-OUT_PARQUET = 'base_unificada.parquet'
-OUT_DUCKDB = 'iptu_itbi.duckdb'
+IPTU = 'resultados/iptu_2025.parquet'
+ITBI = 'resultados/itbi_consolidated.parquet'
+OUT_PARQUET = 'resultados/base_unificada.parquet'
+OUT_DUCKDB = 'resultados/iptu_itbi.duckdb'
 
 def main():
     if not os.path.exists(IPTU):

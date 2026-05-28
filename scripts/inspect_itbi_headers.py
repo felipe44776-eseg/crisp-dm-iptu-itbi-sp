@@ -9,8 +9,8 @@ import os
 import json
 from pathlib import Path
 
-INPUT_DIR = 'itbi'
-REPORT_MD = '01_itbi_headers_report.md'
+INPUT_DIR = 'dados_brutos/itbi'
+REPORT_MD = '01_itbi_headers_report.md'  # docs ficam no root
 SHEET_PATTERN = re.compile(r'^[A-Za-z]{3}-\d{2,4}$', re.IGNORECASE)
 
 def main():
@@ -72,8 +72,8 @@ def main():
             f.write("\n")
 
     print(f"\nRelatorio salvo em {REPORT_MD}")
-    Path('itbi_headers.json').write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
-    print("JSON salvo em itbi_headers.json")
+    Path('resultados/itbi_headers.json').write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
+    print("JSON salvo em resultados/itbi_headers.json")
 
 if __name__ == '__main__':
     main()

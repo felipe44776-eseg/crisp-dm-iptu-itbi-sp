@@ -9,16 +9,16 @@ Padronizacoes aplicadas:
   - LOGRADOURO (NOME DE LOGRADOURO -> LOGRADOURO): trim
   - NUMERO (NUMERO DO IMOVEL -> NUMERO): trim
 
-Entrada: iptu/IPTU_2025.csv
-Saida: iptu_2025.parquet (~96 MB)
+Entrada: dados_brutos/iptu/IPTU_2025.csv
+Saida: resultados/iptu_2025.parquet (~96 MB)
 Tempo: ~5 min em maquina padrao
 """
 import pandas as pd
 import os
 
 def optimize_iptu():
-    input_file = 'iptu/IPTU_2025.csv'
-    output_file = 'iptu_2025.parquet'
+    input_file = 'dados_brutos/iptu/IPTU_2025.csv'
+    output_file = 'resultados/iptu_2025.parquet'
     chunk_size = 500000
     
     print(f"Reading {input_file}...")
